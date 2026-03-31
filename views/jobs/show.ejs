@@ -1,0 +1,64 @@
+<% layout('layouts/main') %>
+
+<div class="profile-card mb-4">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+      <h1 class="h2 mb-0"><%= job.title %></h1>
+      <span class="badge bg-primary fs-6"><%= job.category %></span>
+    </div>
+    <p class="text-muted mb-3">
+      <strong>Status:</strong> <%= job.status %>
+      <% if (job.location && job.location.city) { %> · <strong>Location:</strong> <%= job.location.city %><% } %>
+    </p>
+    <p class="mb-3"><%= job.description %></p>
+    <% if (job.budget) { %>
+      <p class="mb-0"><strong>Budget:</strong> ₹<%= job.budget %></p>
+    <% } %>
+  </div>
+</div>
+
+<% if (job.status === 'open' && typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'customer') { %>
+  <h2 class="h4 mb-3">Choose a laborer for this job</h2>
+  <p class="text-muted mb-4">Select a laborer below to book them for this work.</p>
+
+  <% if (laborers && laborers.length > 0) { %>
+    <div class="row g-4">
+      <% laborers.forEach(function (l) { %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card card-custom h-100 laborer-choose-card">
+            <% if (l.profileImageUrl) { %>
+              <img src="<%= l.profileImageUrl %>" class="card-img-top" alt="<%= l.user.name %>" style="height: 140px; object-fit: cover;" />
+            <% } else { %>
+              <div class="card-img-top bg-dark d-flex align-items-center justify-content-center" style="height: 140px;">
+                <span style="font-size: 3rem; opacity: 0.5;">👷</span>
+              </div>
+            <% } %>
+            <div class="card-body">
+              <h5 class="card-title"><%= l.user.name %></h5>
+              <p class="card-text small text-muted mb-1">
+                <%= l.experienceYears ? l.experienceYears + ' yrs exp' : '' %>
+                <%= l.location && l.location.city ? ' · ' + l.location.city : '' %>
+              </p>
+              <p class="card-text small mb-3">
+                ₹<%= l.hourlyRate %>/hr
+                <% if (l.averageRating > 0) { %> · ⭐ <%= l.averageRating.toFixed(1) %><% } %>
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="/bookings/new?jobId=<%= job._id %>&laborerId=<%= l.user._id %>" class="btn btn-primary btn-sm">Book</a>
+                <a href="/laborers/<%= l._id %>" class="btn btn-outline-secondary btn-sm">Profile</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info">
+      No laborers found for <strong><%= job.category %></strong> yet. Check back later or <a href="/laborers">browse all laborers</a>.
+    </div>
+  <% } %>
+<% } else if (job.status === 'open' && (!currentUser || currentUser.role !== 'customer')) { %>
+  <div class="alert alert-info">
+    <a href="/login">Log in</a> as a customer to choose and book a laborer for this job.
+  </div>
+<% } %>

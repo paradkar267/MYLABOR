@@ -1,0 +1,39 @@
+<% layout('layouts/main') %>
+
+<div class="page-header">
+  <h1>Admin Dashboard</h1>
+  <p class="text-muted mb-0">Platform overview and recent activity.</p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card card-custom p-4">
+      <h5 class="card-title text-muted small text-uppercase">Total Users</h5>
+      <p class="fs-2 fw-bold mb-0"><%= stats.userCount %></p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-custom p-4">
+      <h5 class="card-title text-muted small text-uppercase">Laborers</h5>
+      <p class="fs-2 fw-bold mb-0"><%= stats.laborerCount %></p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-custom p-4">
+      <h5 class="card-title text-muted small text-uppercase">Customers</h5>
+      <p class="fs-2 fw-bold mb-0"><%= stats.customerCount %></p>
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 mb-3">Recent Admin Logs</h2>
+<div class="profile-card overflow-hidden">
+  <ul class="list-group list-group-flush">
+    <% logs.forEach(function (log) { %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span><strong><%= log.admin && log.admin.name %></strong> · <%= log.action %></span>
+        <small class="text-muted"><%= log.createdAt.toLocaleString() %></small>
+      </li>
+    <% }) %>
+  </ul>
+</div>

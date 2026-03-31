@@ -1,0 +1,31 @@
+<%
+  const successVal = (typeof success !== 'undefined') ? success : [];
+  const successMessages = Array.isArray(successVal) ? successVal : (successVal ? [successVal] : []);
+%>
+<% if (successMessages.length > 0) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <% successMessages.forEach(function (msg) { %><%= msg %><% }) %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+<%
+  const errorVal = (typeof error !== 'undefined') ? error : [];
+  const errorMessages = Array.isArray(errorVal) ? errorVal : (errorVal ? [errorVal] : []);
+%>
+<% if (errorMessages.length > 0) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <% errorMessages.forEach(function (msg) { %><%= msg %><% }) %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+<%
+  const infoMessages = typeof messages !== 'undefined'
+    ? (Array.isArray(messages) ? messages : (messages ? [messages] : []))
+    : [];
+%>
+<% if (infoMessages.length > 0) { %>
+  <div class="alert alert-info alert-dismissible fade show" role="alert">
+    <% infoMessages.forEach(function (msg) { %><%= msg %><% }) %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>

@@ -1,0 +1,97 @@
+<% layout('layouts/main') %>
+
+<div class="page-header">
+  <h1>Your Bookings</h1>
+  <p class="text-muted mb-0">Manage your hiring requests and scheduled work.</p>
+</div>
+
+<% if (bookings && bookings.length > 0) { %>
+  <div class="table-responsive">
+    <table class="table table-custom">
+      <thead>
+        <tr>
+          <th>Job</th>
+          <th>Offering Price</th>
+          <th>Agreed Price</th>
+          <th>Laborer</th>
+          <th>Customer</th>
+          <th>Scheduled</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(function (b) { %>
+          <tr>
+            <td><strong><%= b.job && b.job.title %></strong></td>
+            <td>
+              <% if (b.job && typeof b.job.budget !== 'undefined' && b.job.budget !== null) { %>
+                &#8377;<%= b.job.budget %>
+              <% } else { %>
+                <span class="text-muted small">â€”</span>
+              <% } %>
+            </td>
+            <td>
+              <% if (typeof b.totalPrice !== 'undefined' && b.totalPrice !== null && b.totalPrice !== '') { %>
+                &#8377;<%= b.totalPrice %>
+              <% } else { %>
+                <span class="text-muted small">â€”</span>
+              <% } %>
+            </td>
+            <td><%= b.laborer && b.laborer.name %></td>
+            <td><%= b.customer && b.customer.name %></td>
+            <td><%= b.scheduledAt && b.scheduledAt.toLocaleDateString() %></td>
+            <td>
+              <% if (b.location && (b.location.city || b.location.address)) { %>
+                <%= b.location.city || '—' %><% if (b.location.address) { %>, <%= b.location.address %><% } %>
+              <% } else { %>
+                <span class="text-muted small">—</span>
+              <% } %>
+            </td>
+            <td>
+              <span class="badge bg-<%= b.status === 'completed' ? 'success' : b.status === 'pending' ? 'warning' : b.status === 'accepted' ? 'info' : b.status === 'rejected' ? 'danger' : 'secondary' %>">
+                <%= b.status %>
+              </span>
+              <% if (currentUser && currentUser.role === 'laborer' && b.status === 'pending') { %>
+                <span class="badge bg-primary ms-2">New request</span>
+              <% } %>
+            </td>
+            <td>
+              <% if (currentUser && currentUser.role === 'laborer' && b.status === 'pending') { %>
+                <form action="/bookings/<%= b._id %>/status" method="POST" class="d-inline">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <input type="hidden" name="status" value="accepted" />
+                  <button type="submit" class="btn btn-outline-success btn-sm">Accept</button>
+                </form>
+                <form action="/bookings/<%= b._id %>/status" method="POST" class="d-inline">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <input type="hidden" name="status" value="rejected" />
+                  <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Reject this booking?');">Reject</button>
+                </form>
+              <% } else if (currentUser && currentUser.role === 'laborer' && b.status === 'accepted') { %>
+                <span class="text-muted small">Email sent automatically</span>
+              <% } else if (currentUser && currentUser.role === 'customer' && (b.status === 'pending' || b.status === 'accepted')) { %>
+                <form action="/bookings/<%= b._id %>/status" method="POST" class="d-inline">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <input type="hidden" name="status" value="cancelled" />
+                  <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Cancel this booking?');">Cancel</button>
+                </form>
+              <% } else { %>
+                <span class="text-muted small">—</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <div class="empty-state">
+    <div class="mb-3" style="font-size: 4rem;">📋</div>
+    <h5>No bookings yet</h5>
+    <p class="text-muted mb-3">When you book a laborer or receive a booking request, it will appear here.</p>
+    <a href="/jobs" class="btn btn-primary">Browse Jobs</a>
+    <a href="/laborers" class="btn btn-outline-primary ms-2">Find Laborers</a>
+  </div>
+<% } %>

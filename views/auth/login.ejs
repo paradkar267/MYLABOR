@@ -1,0 +1,22 @@
+<% layout('layouts/main') %>
+
+<div class="auth-card">
+  <h1 class="mb-1">Login</h1>
+  <p class="text-muted small mb-4">Welcome back. Sign in to continue.</p>
+  <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+    <div class="alert alert-danger mb-3"><%= error[0] %></div>
+  <% } %>
+  <form action="/login" method="POST" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" required placeholder="you@example.com" />
+    </div>
+    <div class="mb-4">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" name="password" required />
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+  </form>
+  <p class="text-center text-muted small mt-3 mb-0">Don't have an account? <a href="/register">Register</a></p>
+</div>

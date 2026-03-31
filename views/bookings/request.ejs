@@ -1,0 +1,75 @@
+<% layout('layouts/main') %>
+
+<div class="page-header">
+  <h1>Book <%= laborer.user.name %></h1>
+  <p class="text-muted mb-0">Describe the work you need. Your booking request will be sent to the laborer.</p>
+</div>
+
+<div class="profile-card p-4 mb-4">
+  <p class="mb-0"><strong><%= laborer.user.name %></strong> · <%= (laborer.categories || []).join(', ') %> · ₹<%= laborer.hourlyRate %>/hr</p>
+</div>
+
+<div class="profile-card p-4">
+  <form action="/bookings/request/<%= laborer._id %>" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Job title <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" id="title" name="title" required placeholder="e.g. Fix bathroom pipe leakage" />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+      <textarea class="form-control" id="description" name="description" rows="3" required placeholder="Describe the work needed..."></textarea>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="category" class="form-label">Work type <span class="text-danger">*</span></label>
+        <select id="category" name="category" class="form-select" required>
+          <option value="">Select</option>
+          <option value="construction">Construction</option>
+          <option value="plumber">Plumber</option>
+          <option value="electrician">Electrician</option>
+          <option value="gardener">Gardener</option>
+          <option value="painter">Painter</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="budget" class="form-label">Budget (₹) <span class="text-danger">*</span></label>
+        <input type="number" class="form-control" id="budget" name="budget" min="0" required placeholder="e.g. 800" />
+      </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label for="scheduledAt" class="form-label">Preferred date & time <span class="text-danger">*</span></label>
+        <input type="datetime-local" class="form-control" id="scheduledAt" name="scheduledAt" required />
+      </div>
+      <div class="col-md-6">
+        <label for="totalPrice" class="form-label">Agreed price (₹)</label>
+        <input type="number" class="form-control" id="totalPrice" name="totalPrice" min="0" step="0.01" placeholder="<%= laborer.hourlyRate %>" />
+      </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label for="city" class="form-label">Job city <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="city" name="location[city]" required placeholder="e.g. Pune" />
+      </div>
+      <div class="col-md-6">
+        <label for="address" class="form-label">Address / landmark</label>
+        <input type="text" class="form-control" id="address" name="location[address]" placeholder="Optional exact location" />
+      </div>
+    </div>
+
+    <div class="mb-4 mt-3">
+      <label for="notes" class="form-label">Notes for laborer</label>
+      <textarea class="form-control" id="notes" name="notes" rows="2" placeholder="Any specific instructions..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send booking request</button>
+    <a href="/laborers/<%= laborer._id %>" class="btn btn-outline-secondary ms-2">Cancel</a>
+  </form>
+</div>

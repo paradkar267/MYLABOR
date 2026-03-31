@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <img src="/img/FullLogo_NoBuffer.png" alt="MY Labour logo" class="brand-logo" />
+      <span class="brand-text">MY Labour</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="/laborers">Find Laborers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/jobs">Jobs</a>
+        </li>
+        <% if (typeof currentUser !== 'undefined' && currentUser && (currentUser.role === 'customer' || currentUser.role === 'laborer')) { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/bookings">My Bookings</a>
+          </li>
+        <% } %>
+        <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'laborer') { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/laborers/profile/edit">Profile</a>
+          </li>
+        <% } %>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+          <li class="nav-item me-2">
+            <span class="navbar-text">Hello, <strong><%= currentUser.name %></strong></span>
+          </li>
+          <li class="nav-item">
+            <form action="/logout" method="POST" class="d-inline">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/register">Register</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

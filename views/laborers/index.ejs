@@ -1,0 +1,58 @@
+<% layout('layouts/main') %>
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <h1>Find Laborers</h1>
+</div>
+
+<form class="filter-bar row g-3" method="GET" action="/laborers">
+  <div class="col-md-4">
+    <input type="text" name="city" class="form-control" placeholder="City" value="<%= (query && query.city) || '' %>" />
+  </div>
+  <div class="col-md-4">
+    <select name="categories" class="form-select">
+      <option value="">All categories</option>
+      <option value="plumber" <%= (query && query.categories === 'plumber') ? 'selected' : '' %>>Plumber</option>
+      <option value="electrician" <%= (query && query.categories === 'electrician') ? 'selected' : '' %>>Electrician</option>
+      <option value="construction" <%= (query && query.categories === 'construction') ? 'selected' : '' %>>Construction</option>
+      <option value="gardener" <%= (query && query.categories === 'gardener') ? 'selected' : '' %>>Gardener</option>
+      <option value="painter" <%= (query && query.categories === 'painter') ? 'selected' : '' %>>Painter</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+
+<% if (!laborers || laborers.length === 0) { %>
+  <div class="empty-state">
+    <div class="mb-3" style="font-size: 4rem;">👷</div>
+    <h5>No laborers found</h5>
+    <p class="text-muted mb-3">Try adjusting your filters or check back later.</p>
+    <a href="/laborers" class="btn btn-primary">Clear filters</a>
+  </div>
+<% } else { %>
+<div class="row g-4">
+  <% laborers.forEach(function (l) { %>
+    <div class="col-md-6 col-lg-4">
+      <div class="card card-custom h-100 laborer-choose-card">
+        <% if (l.profileImageUrl) { %>
+          <img src="<%= l.profileImageUrl %>" class="card-img-top" alt="<%= l.user.name %>" loading="lazy" />
+        <% } else { %>
+          <div class="card-img-top bg-dark d-flex align-items-center justify-content-center" style="height: 180px;">
+            <span style="font-size: 4rem; opacity: 0.5;">👷</span>
+          </div>
+        <% } %>
+        <div class="card-body">
+          <h5 class="card-title"><%= l.user.name %></h5>
+          <p class="card-text text-muted small mb-2"><%= (l.bio || '').substring(0, 80) %><%= (l.bio && l.bio.length > 80) ? '...' : '' %></p>
+          <div class="d-flex flex-wrap gap-2 small mb-2">
+            <% if (l.location && l.location.city) { %><span class="text-muted">📍 <%= l.location.city %></span><% } %>
+            <span class="text-muted">⭐ <%= (l.averageRating || 0).toFixed ? (l.averageRating || 0).toFixed(1) : l.averageRating %> / 5</span>
+          </div>
+          <a href="/laborers/<%= l._id %>" class="btn btn-primary btn-sm">View profile</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% } %>

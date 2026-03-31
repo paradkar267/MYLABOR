@@ -1,0 +1,32 @@
+<% layout('layouts/main') %>
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <h1>Jobs</h1>
+  <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'customer') { %>
+    <a href="/jobs/new" class="btn btn-primary">+ Post a Job</a>
+  <% } %>
+</div>
+
+<div class="job-list">
+  <% if (jobs.length === 0) { %>
+    <div class="job-card">
+      <span class="badge bg-secondary mb-2">Example (demo)</span>
+      <h5 class="mb-2">Need plumber for bathroom pipe leakage</h5>
+      <p class="text-muted small mb-2">plumber · open · Mumbai</p>
+      <p class="mb-0">There is a water leakage in the bathroom pipe that needs to be fixed. Please bring your own tools. Work expected to take around 2 hours. Budget: ₹800.</p>
+    </div>
+  <% } %>
+
+  <% jobs.forEach(function (job) { %>
+    <a href="/jobs/<%= job._id %>" class="text-decoration-none text-dark">
+      <div class="job-card">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+          <h5 class="mb-2"><%= job.title %></h5>
+          <span class="badge bg-primary"><%= job.category %></span>
+        </div>
+        <p class="text-muted small mb-2"><%= job.status %> <% if (job.location && job.location.city) { %>· <%= job.location.city %><% } %></p>
+        <p class="mb-0"><%= (job.description || '').length > 120 ? job.description.substring(0, 120) + '...' : job.description %></p>
+      </div>
+    </a>
+  <% }) %>
+</div>

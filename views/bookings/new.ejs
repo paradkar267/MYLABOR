@@ -1,0 +1,49 @@
+<% layout('layouts/main') %>
+
+<div class="page-header">
+  <h1>Book Laborer</h1>
+</div>
+
+<div class="profile-card p-4 mb-4">
+  <h5 class="mb-2">Job: <%= job.title %></h5>
+  <p class="text-muted mb-1"><%= job.category %> · Budget: ₹<%= job.budget %></p>
+  <p class="mb-0">Laborer: <strong><%= laborer.name %></strong> <% if (laborerProfile) { %>· ₹<%= laborerProfile.hourlyRate %>/hr<% } %></p>
+</div>
+
+<div class="profile-card p-4">
+  <form action="/bookings" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <input type="hidden" name="jobId" value="<%= job._id %>" />
+    <input type="hidden" name="laborerId" value="<%= laborer._id %>" />
+
+    <div class="mb-3">
+      <label for="scheduledAt" class="form-label">Preferred date & time</label>
+      <input type="datetime-local" class="form-control" id="scheduledAt" name="scheduledAt" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="totalPrice" class="form-label">Agreed price (₹)</label>
+      <input type="number" class="form-control" id="totalPrice" name="totalPrice" min="0" step="0.01" placeholder="<%= laborerProfile ? laborerProfile.hourlyRate : '' %>" />
+      <div class="form-text">Optional. You can agree on a price with the laborer.</div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="city" class="form-label">Job city <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="city" name="location[city]" required placeholder="e.g. Pune" value="<%= job.location && job.location.city ? job.location.city : '' %>" />
+      </div>
+      <div class="col-md-6">
+        <label for="address" class="form-label">Address / landmark</label>
+        <input type="text" class="form-control" id="address" name="location[address]" placeholder="Optional exact location" value="<%= job.location && job.location.address ? job.location.address : '' %>" />
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label for="notes" class="form-label">Notes for laborer</label>
+      <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Any specific instructions or details..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send Booking Request</button>
+    <a href="/jobs/<%= job._id %>" class="btn btn-outline-secondary ms-2">Cancel</a>
+  </form>
+</div>

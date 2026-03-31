@@ -1,0 +1,374 @@
+/* MY Labour - Custom Theme */
+:root {
+  --primary: #e85d04;
+  --primary-dark: #dc2f02;
+  --primary-light: #f48c06;
+  --accent: #ffba08;
+  --dark: #212529;
+  --dark-soft: #2d3436;
+  --light: #f8f9fa;
+  --white: #ffffff;
+  --gray-100: #f1f3f5;
+  --gray-200: #e9ecef;
+  --gray-300: #dee2e6;
+  --gray-500: #adb5bd;
+  --gray-700: #495057;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --transition: 0.25s ease;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #fef9f3 0%, #f8f4ef 50%, #f1ebe3 100%);
+  min-height: 100vh;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--dark);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.display-4 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Navbar */
+.navbar-custom {
+  background: linear-gradient(135deg, var(--dark-soft) 0%, var(--dark) 100%) !important;
+  box-shadow: var(--shadow);
+  padding: 0.6rem 0;
+}
+
+.navbar-custom .navbar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--white) !important;
+}
+
+.navbar-custom .brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.9);
+  padding: 2px;
+}
+
+.navbar-custom .brand-text {
+  line-height: 1;
+}
+
+.navbar-custom .navbar-brand:hover {
+  color: var(--accent) !important;
+}
+
+.navbar-custom .nav-link {
+  font-weight: 500;
+  color: rgba(255,255,255,0.9) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.navbar-custom .nav-link:hover {
+  color: var(--accent) !important;
+  background: rgba(255,255,255,0.08);
+}
+
+.navbar-custom .navbar-text {
+  color: rgba(255,255,255,0.9) !important;
+}
+
+.navbar-custom .btn-outline-light {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+}
+
+.navbar-custom .btn-outline-light:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  border-radius: var(--radius-lg);
+  padding: 4rem 2rem;
+  color: white;
+  text-align: center;
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+.hero h1 {
+  color: white;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+.hero .lead {
+  font-size: 1.15rem;
+  opacity: 0.95;
+}
+
+.hero .btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  transition: var(--transition);
+}
+
+.hero .btn-primary {
+  background: white;
+  color: var(--primary-dark);
+  border: none;
+}
+
+.hero .btn-primary:hover {
+  background: var(--gray-100);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.hero .btn-outline-light {
+  border: 2px solid rgba(255,255,255,0.9);
+  color: white;
+}
+
+.hero .btn-outline-light:hover {
+  background: rgba(255,255,255,0.2);
+  border-color: white;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Cards */
+.card-custom {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.card-custom:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.card-custom .card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-custom .card-body {
+  padding: 1.25rem;
+}
+
+.card-custom .card-title {
+  font-weight: 700;
+  color: var(--dark);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #b52a00 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(232, 93, 4, 0.4);
+}
+
+.btn-outline-primary {
+  border-radius: 10px;
+  font-weight: 600;
+  border-width: 2px;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* Forms */
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 1px solid var(--gray-300);
+  padding: 0.6rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.15);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--dark-soft);
+}
+
+/* Page sections */
+.page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.page-header h1 {
+  color: var(--dark);
+}
+
+/* Auth cards */
+.auth-card {
+  max-width: 420px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+  margin-bottom: 0.5rem;
+}
+
+.auth-card .form-control {
+  padding: 0.65rem 1rem;
+}
+
+/* Job cards */
+.job-card {
+  background: white;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.job-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateX(4px);
+}
+
+.job-card .badge {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+}
+
+/* Profile card */
+.profile-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.profile-card .profile-image {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Filter bar */
+.filter-bar {
+  background: white;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+/* Table */
+.table-custom {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.table-custom thead {
+  background: linear-gradient(135deg, var(--dark-soft) 0%, var(--dark) 100%);
+  color: white;
+}
+
+.table-custom thead th {
+  border: none;
+  padding: 1rem;
+  font-weight: 600;
+}
+
+.table-custom tbody tr:hover {
+  background: var(--gray-100);
+}
+
+/* Alerts */
+.alert {
+  border-radius: 10px;
+  border: none;
+}
+
+/* Footer */
+.footer-custom {
+  background: linear-gradient(135deg, var(--dark-soft) 0%, var(--dark) 100%);
+  color: rgba(255,255,255,0.8);
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+
+.footer-custom a {
+  color: var(--accent);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Laborer choose cards */
+.laborer-choose-card {
+  transition: var(--transition);
+}
+
+.laborer-choose-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}

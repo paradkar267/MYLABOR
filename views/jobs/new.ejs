@@ -1,0 +1,57 @@
+<% layout('layouts/main') %>
+
+<div class="page-header">
+  <h1>Post a Job</h1>
+  <p class="text-muted mb-0">Describe the work you need. Laborers matching your category can then be chosen and booked.</p>
+</div>
+
+<div class="profile-card p-4">
+  <form action="/jobs" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Job title</label>
+      <input type="text" class="form-control" id="title" name="title" required placeholder="e.g. Need plumber for bathroom pipe leakage" />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="4" required placeholder="Describe the work, location details, and any requirements."></textarea>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="category" class="form-label">Work type</label>
+        <select id="category" name="category" class="form-select" required>
+          <option value="">Select category</option>
+          <option value="construction">Construction</option>
+          <option value="plumber">Plumber</option>
+          <option value="electrician">Electrician</option>
+          <option value="gardener">Gardener</option>
+          <option value="painter">Painter</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="budget" class="form-label">Budget (₹)</label>
+        <input type="number" class="form-control" id="budget" name="budget" min="0" required placeholder="e.g. 800" />
+      </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label for="city" class="form-label">City</label>
+        <input type="text" class="form-control" id="city" name="location[city]" placeholder="e.g. Mumbai" />
+      </div>
+      <div class="col-md-6">
+        <label for="address" class="form-label">Address (optional)</label>
+        <input type="text" class="form-control" id="address" name="location[address]" placeholder="Full address if needed" />
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <button type="submit" class="btn btn-primary">Post Job</button>
+      <a href="/jobs" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </div>
+  </form>
+</div>

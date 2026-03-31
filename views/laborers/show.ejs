@@ -1,0 +1,109 @@
+<% layout('layouts/main') %>
+
+<div class="profile-card mb-4">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <% if (laborer.profileImageUrl) { %>
+        <img src="<%= laborer.profileImageUrl %>" class="profile-image w-100" alt="<%= laborer.user.name %>" />
+      <% } else { %>
+        <div class="bg-dark d-flex align-items-center justify-content-center" style="height: 220px;">
+          <span style="font-size: 5rem; opacity: 0.5;">👷</span>
+        </div>
+      <% } %>
+    </div>
+    <div class="col-md-8">
+      <div class="card-body p-4">
+        <h1 class="h2 mb-3"><%= laborer.user.name %></h1>
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          <% if (laborer.hourlyRate) { %>
+            <span class="badge bg-primary">₹<%= laborer.hourlyRate %>/hr</span>
+          <% } %>
+          <% if (laborer.averageRating > 0) { %>
+            <span class="badge bg-warning text-dark">⭐ <%= laborer.averageRating.toFixed(1) %></span>
+          <% } %>
+          <% if (laborer.availability) { %>
+            <span class="badge bg-success"><%= laborer.availability %></span>
+          <% } %>
+        </div>
+        <p class="mb-3"><%= laborer.bio || 'No bio provided.' %></p>
+        <p class="mb-1"><strong>City:</strong> <%= laborer.location && laborer.location.city %></p>
+        <p class="mb-1"><strong>Categories:</strong> <%= (laborer.categories || []).join(', ') %></p>
+        <p class="mb-3"><strong>Skills:</strong> <%= (laborer.skills || []).join(', ') %></p>
+        <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'customer') { %>
+          <a href="/bookings/request/<%= laborer._id %>" class="btn btn-primary">Book this laborer</a>
+        <% } else { %>
+          <a href="/login" class="btn btn-primary">Login to book</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-custom mb-4">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Reviews</h2>
+
+    <% if (currentUser) { %>
+      <div class="mb-4">
+        <h3 class="h6 mb-2">Add a review</h3>
+        <% if (String(currentUser._id) === String(laborer.user._id)) { %>
+          <p class="text-muted mb-0">You cannot review your own profile.</p>
+        <% } else { %>
+          <form action="/reviews" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <input type="hidden" name="laborerId" value="<%= laborer.user._id %>" />
+            <div class="row g-3">
+              <div class="col-md-2">
+                <label class="form-label" for="rating">Rating</label>
+                <select class="form-select" id="rating" name="rating" required>
+                  <option value="5">5</option>
+                  <option value="4">4</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <div class="col-md-10">
+                <label class="form-label" for="comment">Comment (optional)</label>
+                <input type="text" class="form-control" id="comment" name="comment" maxlength="1000" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm mt-3">Submit review</button>
+          </form>
+        <% } %>
+      </div>
+    <% } else if (!currentUser) { %>
+      <p class="text-muted mb-4">Log in to add a review.</p>
+    <% } %>
+
+    <% if (reviews && reviews.length > 0) { %>
+      <div class="list-group">
+        <% reviews.forEach(function (r) { %>
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <strong><%= r.customer && r.customer.name %></strong>
+                <span class="ms-2 badge bg-warning text-dark">â­ <%= r.rating %></span>
+                <% if (r.job && r.job.title) { %>
+                  <span class="text-muted small ms-2"><%= r.job.title %></span>
+                <% } %>
+              </div>
+              <% if (currentUser && r.customer && String(currentUser._id) === String(r.customer._id)) { %>
+                <form action="/reviews/<%= r._id %>/delete" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+                  <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete your review?');">Delete</button>
+                </form>
+              <% } %>
+            </div>
+            <% if (r.comment) { %>
+              <p class="mb-0 mt-2"><%= r.comment %></p>
+            <% } %>
+            <p class="text-muted small mb-0 mt-2"><%= r.createdAt.toLocaleDateString() %></p>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="text-muted mb-0">No reviews yet.</p>
+    <% } %>
+  </div>
+</div>
